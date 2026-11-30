@@ -5,6 +5,16 @@ class SubmissionMenu {
         this.onComplete = onComplete;
     }
 
+    getPages() {
+        const backOption = {
+            label: "Go back",
+            description: "Return to previous page",
+            handler: () => {
+                this.keyboardMenu.setOptions(this.getPages().root);
+            }
+        }
+    }
+
     decide() {
         this.onComplete({
             action: Actions[this.caster.actions[0]],
