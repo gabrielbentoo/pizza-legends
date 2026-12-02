@@ -25,6 +25,55 @@ class KeyboardMenu{
                 const chosenOption = this.options[Number(button.dataset.button)];
                 chosenOption.handler();
             })
+            button.addEventListener("mouseenter", () => {
+                button.focus();
+            })
+            button.addEventListener("focus", () => {
+                this.prevFocus = button;
+                this.descriptionElementText.innerText = button.dataset.description;
+            })
         });
+
+        setTimeout(() => {
+            this.element.querySelector("button[data-button]:not([disabled])").focus();
+        }, 10)
     }
-}
+
+    createElement() {
+        this.element = document.createElement("div");
+        this.element.classList.add("KeyboardMenu");
+        this.descriptionElement = document.createElement("div");
+        this.descriptionElement.classList.add("DescriptionBox");
+        this.descriptionElement.innerHTML = (`<p>I will provide information!</p>`);
+        this.descriptionElementText = this.descriptionElement.querySelector("p");
+    }
+
+    end() {
+        this.element.remove();
+        this.descriptionElement.remove();
+        this.up.unbind();
+        this.down.unbind();
+    }
+
+    init(container) {
+        this.createElement();
+        container.appendChild(this.descriptionElement);
+        container.appendChild(this.element);
+
+        this.up = new KeyPressListener("ArrowUp", () => {
+            const current = Number(this.prevFocus.getAttribute("data-button"));
+            const prevButton = Array.from(this.element.querySelectorAll("button[data-button]")).reverse().find(el => {
+                return el.dataset.button < current && !el.disabled;
+            })
+            prevButton?.focus();
+        })
+
+        this.down = new KeyPressListener("ArrowDown", () => {
+            const current = Number(this.prevFocus.getAttribute("data-button"));
+            const nextButton = Array.from(this.element.querySelectorAll("button[data-button]")).reverse().find(el => {
+                return el.dataset.button > current && !el.disabled;
+            })
+            nextButton?.focus();
+        })
+    }
+ }
