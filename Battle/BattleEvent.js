@@ -18,9 +18,7 @@ class BattleEvent {
     async stateChange(resolve) {
         const { caster, target, damage, recover, status, action} = this.event;
         let who = this.event.onCaster ? caster: target;
-        if(action.targetType === "handly") {
-            who = caster;
-        }
+        
         if(damage) {
             target.update({hp: target.hp - damage});
             target.pizzaElement.classList.add("battle-damage-blink");

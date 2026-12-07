@@ -66,10 +66,7 @@ class SubmissionMenu {
     }
 
     decide() {
-        this.onComplete({
-            action: Actions[this.caster.actions[0]],
-            target: this.enemy
-        })
+        this.menuSubmit(Actions[this.caster.actions[0]]);
     }
 
     showMenu(container) {

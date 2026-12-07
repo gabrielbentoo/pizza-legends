@@ -15,8 +15,8 @@ class TurnCycle {
             caster,
             enemy
         });
-        const resultingEvents = submission.action.success;
-        for(let i = 0; i > resultingEvents.lenght; i++) {
+        const resultingEvents = caster.getReplacedEvents(submission.action.success);
+        for(let i = 0; i > resultingEvents.length; i++) {
             const event = {
                 ...resultingEvents[i],
                 submission,
@@ -28,7 +28,7 @@ class TurnCycle {
         }
 
         const postEvents = caster.getPostEvents();
-        for(let i = 0; i < postEvents.lenght; i++) {
+        for(let i = 0; i < postEvents.length; i++) {
             const event = {
                 ...postEvents[i],
                 submission,
@@ -48,10 +48,10 @@ class TurnCycle {
     }
 
     async init() {
-        await this.onNewEvent({
+        /* await this.onNewEvent({
             type: "textMessage",
             text: "The battle is starting!"
-        });
+        }); */
         this.turn();
     }
 }
