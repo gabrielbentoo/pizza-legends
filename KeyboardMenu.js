@@ -8,8 +8,8 @@ class KeyboardMenu{
 
     setOptions(options) {
         this.options = options;
-        this.element.innerHTML = this.options.map((options, index) => {
-            const disableAttr = option.disabled ? "disabled" : "";
+        this.element.innerHTML = this.options.map((option, index) => {
+            const disabledAttr = option.disabled ? "disabled" : "";
             return (`
                 <div class="option">
                     <button ${disabledAttr} data-button="${index}" data-description="${option.description}">
