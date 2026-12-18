@@ -106,6 +106,7 @@ class TurnCycle {
         })
         if(!aliveTeams["player"]) { return "enemy"}
         if(!aliveTeams["enemy"]) { return "player"}
+        return null;
         
     }
 

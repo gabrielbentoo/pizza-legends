@@ -118,8 +118,8 @@ window.OverworldMaps = {
                 talking: [
                     {
                         events:[
-                            {type: "textMessage", text: "Estou ocupado...", faceHero: "npcA"},
-                            {type: "textMessage", text: "Vai embora!"},
+                            {type: "textMessage", text: "I'm busy...", faceHero: "npcA"},
+                            {type: "textMessage", text: "Go away!"},
                             {who: "hero", type: "walk", direction: "up"}
                         ]
                     }
@@ -153,7 +153,7 @@ window.OverworldMaps = {
                     events: [
                         {who: "npcB", type: "walk", direction: "left"},
                         {who: "npcB", type: "stand", direction: "up", time: 500},
-                        {type: "textMessage", text: "Você não pode estar aí dentro!"},
+                        {type: "textMessage", text: "You can't be in there!"},
                         {who: "npcB", type: "walk", direction: "right"},
                         {who: "hero", type: "walk", direction: "down"},
                         {who: "hero", type: "walk", direction: "left"}    
@@ -185,7 +185,7 @@ window.OverworldMaps = {
                 src: "/images/characters/people/npc3.png",
                 talking: [ {
                     events: [
-                        {type:"textMessage", text:"Voce conseguiu!", faceHero: "npcB"}
+                        {type:"textMessage", text:"You made it!", faceHero: "npcB"}
                     ]
                 }   
                 ]
